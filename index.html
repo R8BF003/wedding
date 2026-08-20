@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Свадебное Приглашение | Дмитрий и Анна</title>
-<!-- Настройки для красивого превью в Telegram и WhatsApp -->
+    
+    <!-- Настройки для красивого превью в Telegram и WhatsApp -->
     <meta property="og:title" content="Свадебное Приглашение | Дмитрий и Анна" />
     <meta property="og:description" content="Приглашаем вас разделить с нами этот особенный день! Ждем вашего ответа до 1 сентября." />
-    <!-- Ниже ссылка на картинку, которая появится в чате (я поставил наши цветы) -->
     <meta property="og:image" content="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" />
     <meta property="og:type" content="website" />
+
+    <title>Свадебное Приглашение | Дмитрий и Анна</title>
     <!-- Подключаем шрифты -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
     <style>
@@ -160,8 +161,15 @@
             text-transform: uppercase;
         }
 
-        
-         .map-btn {
+        .map-buttons-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .map-btn {
             display: inline-block;
             background-color: #8c9371;
             color: white;
@@ -172,15 +180,6 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: background-color 0.3s;
-        }
-
-        /* Добавляем этот новый кусок */
-        .map-buttons-group {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 20px;
-            flex-wrap: wrap;
         }
 
         /* Дресс-код */
@@ -306,7 +305,7 @@
             </div>
             <div class="timeline-item">
                 <div class="timeline-time">17:30</div>
-                <div class="timeline-content"><h3>Фотосет молодоженов с гостями</h3></div>
+                <div class="timeline-content"><h3>Фотосет молодожен с гостями</h3></div>
             </div>
             <div class="timeline-item">
                 <div class="timeline-time">18:00</div>
@@ -325,13 +324,12 @@
         <div class="location-box">
             <div class="location-name">Церемония бракосочетания в дачном комплексе LOTOS</div>
             <p>Ташкентская область, Паркентский район</p>
-            
-            <!-- Заменили одну кнопку на группу из двух -->
             <div class="map-buttons-group">
                 <a href="https://maps.app.goo.gl/MQKRdF8NwsdvGNan6" target="_blank" class="map-btn">📍 Google Карты</a>
                 <a href="https://yandex.uz/maps/-/CPhUmAKl" target="_blank" class="map-btn">📍 Яндекс Карты</a>
             </div>
         </div>
+    </section>
 
     <!-- Дресс-код -->
     <section class="dresscode-section">
@@ -352,7 +350,6 @@
         <form class="rsvp-form" id="rsvpForm">
             <div class="form-group">
                 <label for="guestName">Ваше Имя и Фамилия</label>
-                <!-- Важно: добавлен атрибут name="name" для связи с таблицей -->
                 <input type="text" id="guestName" name="name" required placeholder="Введите ответ...">
             </div>
             
@@ -383,10 +380,8 @@
 
             const formData = new FormData(this);
 
-            // Мы добавили параметр mode: 'no-cors' вот в эту строку:
             fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' })
                 .then(response => {
-                    // При no-cors ответ всегда считается успешным, если запрос ушел
                     alert('Спасибо! Ваш ответ сохранен.');
                     this.reset();
                     btn.innerText = 'Отправить';
@@ -400,3 +395,5 @@
                 });
         });
     </script>
+</body>
+</html>
