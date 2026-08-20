@@ -160,7 +160,8 @@
             text-transform: uppercase;
         }
 
-        .map-btn {
+        
+         .map-btn {
             display: inline-block;
             background-color: #8c9371;
             color: white;
@@ -168,10 +169,18 @@
             padding: 12px 25px;
             border-radius: 5px;
             font-size: 0.9rem;
-            margin-top: 15px;
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: background-color 0.3s;
+        }
+
+        /* Добавляем этот новый кусок */
+        .map-buttons-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
         /* Дресс-код */
@@ -316,9 +325,13 @@
         <div class="location-box">
             <div class="location-name">Церемония бракосочетания в дачном комплексе LOTOS</div>
             <p>Ташкентская область, Паркентский район</p>
-            <a href="https://yandex.uz/maps/-/CPhUmAKl" target="_blank" class="map-btn">📍 Проложить маршрут</a>
+            
+            <!-- Заменили одну кнопку на группу из двух -->
+            <div class="map-buttons-group">
+                <a href="https://maps.app.goo.gl/MQKRdF8NwsdvGNan6" target="_blank" class="map-btn">📍 Google Карты</a>
+                <a href="https://yandex.uz/maps/-/CPhUmAKl" target="_blank" class="map-btn">📍 Яндекс Карты</a>
+            </div>
         </div>
-    </section>
 
     <!-- Дресс-код -->
     <section class="dresscode-section">
