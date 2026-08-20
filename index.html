@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадебное Приглашение | Дмитрий и Анна</title>
+    <!-- Подключаем шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые настройки */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #5a4f47;
+            background-color: #faf7f2;
+            line-height: 1.6;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: #4a3f35;
+            text-transform: uppercase;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Первый экран */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(253, 251, 247, 0.75), rgba(244, 236, 228, 0.85)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+            padding: 20px;
+            max-width: 100%;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: #8c7e73;
+        }
+
+        .hero-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 500;
+            margin: 0;
+            color: #4a3f35;
+        }
+
+        .hero-date {
+            font-size: 1.3rem;
+            margin-top: 25px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #5a4f47;
+        }
+
+        /* Блок с мамами */
+        .parents-section {
+            text-align: center;
+            border-bottom: 1px solid #e5dfd5;
+        }
+        
+        .parents-block {
+            margin-bottom: 30px;
+        }
+
+        .parents-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8c7e73;
+            margin-bottom: 10px;
+        }
+
+        .parents-names {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Таймлайн */
+        .details-section {
+            border-bottom: 1px solid #e5dfd5;
+        }
+
+        .timeline {
+            max-width: 500px;
+            margin: 0 auto 50px auto;
+            text-align: left;
+            border-left: 2px solid #8c9371;
+            padding-left: 25px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background-color: #faf7f2;
+            border: 2px solid #8c9371;
+            border-radius: 50%;
+        }
+
+        .timeline-time {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #4a3f35;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #5a4f47;
+            font-weight: 400;
+        }
+
+        .location-box {
+            margin-top: 40px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+
+        .location-name {
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .map-btn {
+            display: inline-block;
+            background-color: #8c9371;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+        }
+
+        /* Дресс-код */
+        .dresscode-section {
+            text-align: center;
+            border-bottom: 1px solid #e5dfd5;
+        }
+
+        .colors {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .color-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* RSVP */
+        .rsvp-section {
+            background-color: #fdfbf7;
+        }
+
+        .rsvp-form {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: left;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5dfd5;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #8c9371;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:disabled {
+            background-color: #aeb59c;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 600px) {
+            .hero-names { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Обложка -->
+    <section class="hero-section">
+        <div class="hero-subtitle">С радостью приглашаем вас на нашу свадьбу</div>
+        <h1 class="hero-names">Дмитрий & Анна</h1>
+        <div class="hero-date">9 сентября 2026 г.</div>
+    </section>
+
+    <!-- Информация о семье -->
+    <section class="parents-section">
+        <div class="parents-block">
+            <div class="parents-title">Мама жениха</div>
+            <div class="parents-names">Татьяна Шалагина</div>
+        </div>
+        <div class="parents-block">
+            <div class="parents-title">Мама невесты</div>
+            <div class="parents-names">Любовь Брянцева</div>
+        </div>
+    </section>
+
+    <!-- Сценарий и Локация -->
+    <section class="details-section">
+        <h2>Программа дня</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-time">16:30</div>
+                <div class="timeline-content"><h3>Сбор гостей</h3></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">17:00</div>
+                <div class="timeline-content"><h3>Начало церемонии</h3></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">17:30</div>
+                <div class="timeline-content"><h3>Фотосет молодоженов с гостями</h3></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">18:00</div>
+                <div class="timeline-content"><h3>Начало банкета</h3></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">20:25</div>
+                <div class="timeline-content"><h3>Торт</h3></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">22:00</div>
+                <div class="timeline-content"><h3>Завершение банкета</h3></div>
+            </div>
+        </div>
+
+        <div class="location-box">
+            <div class="location-name">Церемония бракосочетания в дачном комплексе LOTOS</div>
+            <p>Ташкентская область, Паркентский район</p>
+            <a href="https://yandex.uz/maps/-/CPhUmAKl" target="_blank" class="map-btn">📍 Проложить маршрут</a>
+        </div>
+    </section>
+
+    <!-- Дресс-код -->
+    <section class="dresscode-section">
+        <h2>Дресс-код</h2>
+        <p>Наряд для торжества</p>
+        <div class="colors">
+            <div class="color-circle" style="background-color: #f6dadd;"></div>
+            <div class="color-circle" style="background-color: #d8a29d;"></div>
+            <div class="color-circle" style="background-color: #7b5952;"></div>
+            <div class="color-circle" style="background-color: #8a9668;"></div>
+            <div class="color-circle" style="background-color: #d1d4a6;"></div>
+            <div class="color-circle" style="background-color: #e5ca9e;"></div>
+        </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp-section">
+        <form class="rsvp-form" id="rsvpForm">
+            <div class="form-group">
+                <label for="guestName">Ваше Имя и Фамилия</label>
+                <!-- Важно: добавлен атрибут name="name" для связи с таблицей -->
+                <input type="text" id="guestName" name="name" required placeholder="Введите ответ...">
+            </div>
+            
+            <div class="form-group">
+                <label>Буду ли я присутствовать?</label>
+                <label class="radio-option">
+                    <input type="radio" name="attendance" value="Да" required> Да
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="attendance" value="Нет"> Нет
+                </label>
+            </div>
+            
+            <button type="submit" class="submit-btn">Отправить</button>
+        </form>
+    </section>
+
+    <!-- Скрипт отправки данных -->
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyoETesii5C4281mha5c3CYNvqRx9Nxvn4qMcjOBFRIneclFTs907O4MdK_fQHDnk4A/exec';
+        
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = this.querySelector('.submit-btn');
+            btn.innerText = 'Отправляем...';
+            btn.disabled = true;
+
+            const formData = new FormData(this);
+
+            // Мы добавили параметр mode: 'no-cors' вот в эту строку:
+            fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' })
+                .then(response => {
+                    // При no-cors ответ всегда считается успешным, если запрос ушел
+                    alert('Спасибо! Ваш ответ сохранен.');
+                    this.reset();
+                    btn.innerText = 'Отправить';
+                    btn.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Ошибка!', error.message);
+                    alert('Упс, произошла ошибка при отправке. Пожалуйста, попробуйте еще раз.');
+                    btn.innerText = 'Отправить';
+                    btn.disabled = false;
+                });
+        });
+    </script>
